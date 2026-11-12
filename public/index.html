@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastro de alunos | DevTech Academy</title>
+  <script src="cadastro.js" defer></script>
+</head>
+<body>
+  <h1>Cadastro de alunos</h1>
+
+  <form id="form-aluno">
+    <p>
+      <label for="nome">Nome</label>
+      <input id="nome" name="nome" type="text" required>
+    </p>
+    <p>
+      <label for="idade">Idade</label>
+      <input id="idade" name="idade" type="number" required>
+    </p>
+    <p>
+      <label for="curso">Curso</label>
+      <select id="curso" name="curso" required>
+        <option value="">Selecione um curso</option>
+        <option>JavaScript</option>
+        <option>Python</option>
+        <option>Java</option>
+      </select>
+    </p>
+    <p>
+      <label for="nota-final">Nota final</label>
+      <input id="nota-final" name="notaFinal" type="number" step="any" required>
+    </p>
+    <button id="salvar" type="submit">Cadastrar</button>
+    <button id="cancelar" type="button" hidden>Cancelar edição</button>
+  </form>
+
+  <h2>Alunos cadastrados</h2>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Nome</th>
+        <th scope="col">Idade</th>
+        <th scope="col">Curso</th>
+        <th scope="col">Nota final</th>
+        <th scope="col">Ações</th>
+      </tr>
+    </thead>
+    <tbody id="lista-alunos"></tbody>
+  </table>
+
+  <section aria-labelledby="titulo-relatorios">
+    <h2 id="titulo-relatorios">Relatórios</h2>
+
+    <h3>Alunos aprovados (nota final ≥ 7)</h3>
+    <ul id="alunos-aprovados"></ul>
+
+    <dl>
+      <dt>Média das notas finais</dt>
+      <dd id="media-notas"></dd>
+      <dt>Média das idades</dt>
+      <dd id="media-idades"></dd>
+    </dl>
+
+    <h3>Nomes em ordem alfabética</h3>
+    <ul id="nomes-ordenados"></ul>
+
+    <h3>Quantidade de alunos por curso</h3>
+    <ul id="quantidade-por-curso"></ul>
+  </section>
+</body>
+</html>
