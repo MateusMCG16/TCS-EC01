@@ -16,6 +16,7 @@ class Aluno {
 }
 
 const alunos = [];
+const chaveArmazenamento = "ec01.alunos";
 let alunoEmEdicao = null;
 
 const formulario = document.querySelector("#form-aluno");
@@ -36,6 +37,34 @@ const formatoMedia = new Intl.NumberFormat("pt-BR", {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
+
+function carregarAlunos() {
+  try {
+    const dados = JSON.parse(localStorage.getItem(chaveArmazenamento) ?? "[]");
+    if (!Array.isArray(dados) || !dados.every((aluno) =>
+      aluno &&
+      typeof aluno.nome === "string" &&
+      Number.isFinite(aluno.idade) &&
+      cursos.includes(aluno.curso) &&
+      Number.isFinite(aluno.notaFinal)
+    )) {
+      throw new Error("Dados de alunos inválidos");
+    }
+    alunos.push(...dados.map((dadosAluno) => new Aluno(dadosAluno)));
+  } catch (erro) {
+    console.error("Falha ao carregar alunos", erro);
+    alert("Não foi possível carregar os alunos salvos neste navegador.");
+  }
+}
+
+function persistirAlunos() {
+  try {
+    localStorage.setItem(chaveArmazenamento, JSON.stringify(alunos));
+  } catch (erro) {
+    console.error("Falha ao salvar alunos", erro);
+    alert("Os dados foram atualizados na página, mas não foi possível salvá-los neste navegador. Eles podem ser perdidos ao recarregar.");
+  }
+}
 
 function limparFormulario() {
   alunoEmEdicao = null;
@@ -65,6 +94,7 @@ const salvarAluno = (dados) => {
     console.log("Aluno cadastrado: " + aluno.toString());
   }
 
+  persistirAlunos();
   limparFormulario();
   renderizarAlunos();
   renderizarRelatorios();
@@ -73,6 +103,7 @@ const salvarAluno = (dados) => {
 
 const excluirAluno = (aluno) => {
   alunos.splice(alunos.indexOf(aluno), 1);
+  persistirAlunos();
   if (alunoEmEdicao === aluno) {
     limparFormulario();
   }
@@ -168,4 +199,6 @@ botaoCancelar.addEventListener("click", function () {
   nome.focus();
 });
 
+carregarAlunos();
+renderizarAlunos();
 renderizarRelatorios();
