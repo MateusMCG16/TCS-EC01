@@ -123,6 +123,7 @@ function renderizarAlunos() {
 
     const botaoEditar = document.createElement("button");
     botaoEditar.type = "button";
+    botaoEditar.className = "btn btn-sm btn-outline-primary";
     botaoEditar.textContent = "Editar";
     botaoEditar.addEventListener("click", function () {
       editarAluno(aluno);
@@ -130,6 +131,7 @@ function renderizarAlunos() {
 
     const botaoExcluir = document.createElement("button");
     botaoExcluir.type = "button";
+    botaoExcluir.className = "btn btn-sm btn-outline-danger";
     botaoExcluir.textContent = "Excluir";
     botaoExcluir.addEventListener("click", function () {
       excluirAluno(aluno);
